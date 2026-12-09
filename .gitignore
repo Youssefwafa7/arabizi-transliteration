@@ -1,0 +1,9 @@
+# Only publish the project documentation and top-level experiment notebooks.
+/*
+!/.gitignore
+!/README.md
+!/notebooks/
+/notebooks/**
+!/notebooks/*.ipynb
+/notebooks/*/
+goudah_action/

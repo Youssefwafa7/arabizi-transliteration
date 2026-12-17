@@ -1,0 +1,23 @@
+{
+  "tag": "v24_650",
+  "docs": 480,
+  "total_ref_chars": 634509,
+  "total_edits": 13987,
+  "cer_pct": 2.2044,
+  "categories_edits": {
+    "hamza": 2290,
+    "ta_marbuta_ya": 1086,
+    "diacritics": 663,
+    "punct_space": 361,
+    "digits_latin": 132,
+    "lexical_phonetic": 9455
+  },
+  "categories_pct": {
+    "hamza": 16.37,
+    "ta_marbuta_ya": 7.76,
+    "diacritics": 4.74,
+    "punct_space": 2.58,
+    "digits_latin": 0.94,
+    "lexical_phonetic": 67.6
+  }
+}

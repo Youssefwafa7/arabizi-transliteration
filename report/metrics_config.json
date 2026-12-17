@@ -1,0 +1,96 @@
+{
+  "project_title": "Egyptian Arabizi to Egyptian Arabic Transliteration",
+  "subtitle": "Multi-Family From-Scratch Conformers, CaseDoc214 Conditioning, Cross-Scored Noisy-Channel MBR, and Tri-Neural Bayesian Ensembling",
+  "course": "Natural Language Processing — Fall 2026",
+  "institution": "Computer Engineering Department, Faculty of Engineering, Cairo University",
+  "team_name": "Super Awesome Team (Team 13)",
+  "date_str": "December 2026",
+  "members": [
+    {
+      "name": "Abdallah Farag",
+      "kaggle": "abdallahfaragjr",
+      "role": "CaseDoc214 Long-Context Conformers (V12–V28), Cross-Scored 2-Pass MBR (V30–V32), Tri-Neural Bayesian Ensemble, Demo & Final Packaging"
+    },
+    {
+      "name": "Moustafa Hassan",
+      "kaggle": "moustafahassan04",
+      "role": "Conformer v3 BPE-6k Backbone (P4/P7/P9/V5/V6), Multi-Model Logit Blending & Beam Decoding"
+    },
+    {
+      "name": "Youssef Wafa",
+      "kaggle": "youssefwafa",
+      "role": "Orthogonal Hybrid CE/CTC Families (E1 v4-6k & E2 Char->BPE-2k), Phase-2 Causal LM (PPL 49.39) & Reverse Scorer"
+    },
+    {
+      "name": "Omar Hassan Elsherif",
+      "kaggle": "omarhassan",
+      "role": "Data Preprocessing, Document-Disjoint Split Verification, Error Analysis & Experimental Evaluation"
+    }
+  ],
+  "headline": {
+    "best_lb_cer": 2.122,
+    "best_lb_entry_id": "59951576",
+    "best_lb_file": "trineural_champ_strict.csv",
+    "best_oof_cer": 2.0718,
+    "best_solo_audit_cer": 2.1765,
+    "best_solo_audit_wer": 6.8126,
+    "best_solo_model": "V27 Full-Corpus Low-LR Polish (CaseDoc214, 74.6M)",
+    "train_pairs": 542947,
+    "test_docs": 5668,
+    "audit_docs": 480,
+    "audit_chars": 634509,
+    "num_models_in_ensemble": 18,
+    "num_beam_pools": 16,
+    "lm2_ppl": 49.39,
+    "demo_model_file": "v27_full100_p7.pt"
+  },
+  "lb_progression": [
+    {"label": "Early Baseline\n(Transformer)", "cer": 2.535, "entry": "59924122", "note": "Initial seq2seq baseline"},
+    {"label": "Conformer v3\n(V3)", "cer": 2.384, "entry": "59925878", "note": "BPE-6k Conformer"},
+    {"label": "P7 Solo\n(BPE-6k)", "cer": 2.203, "entry": "59929405", "note": "Strong solo Conformer"},
+    {"label": "V17 Risk\nEnsemble", "cer": 2.189, "entry": "59933867", "note": "Word-risk calibration"},
+    {"label": "V18 Beam\n+ V15 Doc", "cer": 2.176, "entry": "59934975", "note": "First CaseDoc154"},
+    {"label": "Team Anchor\n(team2156)", "cer": 2.156, "entry": "59935144", "note": "Multi-model team blend"},
+    {"label": "V19 Super\nEnsemble", "cer": 2.149, "entry": "59936515", "note": "7-model 6-beam OOF"},
+    {"label": "V19 + Neural LM\n+ Phonetics", "cer": 2.138, "entry": "59938775", "note": "25M LM + 16 phonetic feat"},
+    {"label": "V21 Bayes\n+ 74M Rev", "cer": 2.127, "entry": "59941887", "note": "+V20 +V21 +74M Reverse +٪"},
+    {"label": "V29 Tri-Neural\nSuper-Ens", "cer": 2.124, "entry": "59948008", "note": "+V24 +V29 Char+CTC +LM2 +E2p2"},
+    {"label": "Tri-Neural\nChampion MBR", "cer": 2.122, "entry": "59951576", "note": "+V27 +V28 +V25 +V30 Tri-Neural MBR"}
+  ],
+  "audit_models": [
+    {"name": "E2 Clean FT (Char->BPE2k+CTC)", "tag": "e2ft", "family": "Char->BPE2k + CTC", "params": "68.5M", "cer": 2.8225, "wer": 8.7511, "exact": 0.63, "edits": 17909},
+    {"name": "E2 Phase-2 (Char->BPE2k+CTC)", "tag": "e2p2", "family": "Char->BPE2k + CTC", "params": "68.5M", "cer": 2.6008, "wer": 8.0500, "exact": 0.63, "edits": 16502},
+    {"name": "E1 Clean FT (v4 BPE-6k+CTC)", "tag": "e1ft", "family": "BPE-6k v4 + CTC", "params": "78.0M", "cer": 2.4340, "wer": 7.6095, "exact": 0.63, "edits": 15444},
+    {"name": "V21 Long-Ctx CaseDoc (E1+CTC)", "tag": "v21_mid", "family": "BPE-6k v4 + CTC", "params": "78.4M", "cer": 2.3606, "wer": 7.3017, "exact": 0.42, "edits": 14978},
+    {"name": "V25 Clean-Prose Polish (E1+CTC)", "tag": "v25_650", "family": "BPE-6k v4 + CTC", "params": "78.4M", "cer": 2.3136, "wer": 7.1940, "exact": 0.42, "edits": 14680},
+    {"name": "P7 Solo (BPE-6k v3 Conformer)", "tag": "p7solo", "family": "BPE-6k v3 Conformer", "params": "74.4M", "cer": 2.3089, "wer": 7.0971, "exact": 0.63, "edits": 14650},
+    {"name": "V15 CaseDoc154 (doc320)", "tag": "doc320", "family": "BPE-6k v3 + CaseDoc", "params": "74.5M", "cer": 2.2346, "wer": 6.9930, "exact": 0.63, "edits": 14179},
+    {"name": "V24 Clean-Prose Polish (650ch)", "tag": "v24_650", "family": "BPE-6k v3 + CaseDoc", "params": "74.6M", "cer": 2.2044, "wer": 6.8996, "exact": 0.63, "edits": 13987},
+    {"name": "V28 3-Model Logit Ensemble (650ch)", "tag": "v28_ens650", "family": "Logit Ensemble (3x)", "params": "224M", "cer": 2.1896, "wer": 6.8422, "exact": 0.63, "edits": 13893},
+    {"name": "V27 Full-Corpus Polish (650ch)", "tag": "v27_650", "family": "BPE-6k v3 + CaseDoc", "params": "74.6M", "cer": 2.1765, "wer": 6.8126, "exact": 0.63, "edits": 13810},
+    {"name": "V32 Cross-Scored 2-Pass MBR", "tag": "v32_xscore", "family": "3-Family Noisy-Channel", "params": "4-Model+LM+Rev", "cer": 2.1746, "wer": 6.8341, "exact": 0.83, "edits": 13798},
+    {"name": "V27 Tri-Neural Bayesian OOF", "tag": "v27_oof", "family": "18-Model + 3-Neural", "params": "Ensemble", "cer": 2.0718, "wer": 6.5200, "exact": 1.04, "edits": 13146}
+  ],
+  "neural_feature_groups": [
+    {"name": "Multi-Model & 16-Beam Consensus", "gain_pct": 47.2, "color": "#3b82f6"},
+    {"name": "25M Phase-2 Causal LM (PPL 49.39)", "gain_pct": 12.8, "color": "#06b6d4"},
+    {"name": "16 Franco Phonetic & 352k Lexicon", "gain_pct": 12.1, "color": "#10b981"},
+    {"name": "74.4M Reverse Ar->Fr Conformer", "gain_pct": 7.3, "color": "#8b5cf6"},
+    {"name": "E2 Phase-2 Char->BPE2k + CTC", "gain_pct": 7.0, "color": "#f59e0b"},
+    {"name": "Multi-Family Span & Length Priors", "gain_pct": 13.6, "color": "#64748b"}
+  ],
+  "error_taxonomy": [
+    {"category": "Lexical, Phonetic & Dialectal", "edits": 9455, "pct": 67.60, "color": "#3b82f6"},
+    {"category": "Hamza Orthography (أ/إ/آ/ا)", "edits": 2290, "pct": 16.37, "color": "#8b5cf6"},
+    {"category": "Ta Marbuta / Alif Maqsura (ة/ه، ى/ي)", "edits": 1086, "pct": 7.76, "color": "#06b6d4"},
+    {"category": "Diacritics & Tanween", "edits": 663, "pct": 4.74, "color": "#f59e0b"},
+    {"category": "Punctuation & Whitespace", "edits": 361, "pct": 2.58, "color": "#10b981"},
+    {"category": "Digits & Latin Acronyms", "edits": 132, "pct": 0.94, "color": "#ef4444"}
+  ],
+  "live_demo_examples": [
+    {"in": "ana 3ayz aroo7 el gam3a", "expected": "أنا عايز أروح الجامعة", "predicted": "أنا عايز أروح الجامعة", "match": "Exact (0.0% CER)"},
+    {"in": "enta 3amel eh?", "expected": "أنت عامل إيه؟", "predicted": "انت عامل ايه؟", "match": "Hamza-only diff"},
+    {"in": "ana mesh fahm el mawdoo3", "expected": "أنا مش فاهم الموضوع", "predicted": "أنا مش فاهم الموضوع", "match": "Exact (0.0% CER)"},
+    {"in": "momken tesa3edny?", "expected": "ممكن تساعدني؟", "predicted": "ممكن تساعدني؟", "match": "Exact (0.0% CER)"}
+  ]
+}

@@ -1,21 +1,45 @@
-# Egyptian Arabic transliteration
+# Egyptian Arabizi transliteration
 
-This project converts multiline Franco-Arabic (Arabizi) text into Egyptian Arabic script. It uses the course-provided CMP27 data and PyTorch models trained from scratch. The experiments use a grouped 85% training, 10% development, and 5% held-out local test split. They evaluate corpus character error rate (CER), word error rate (WER), and exact-match accuracy.
+Convert Egyptian Arabizi, also known as Franco-Arabic, into Egyptian Arabic script. For example, `ana 3ayz aroo7 el gam3a` becomes **أنا عايز أروح الجامعة**.
 
-## Notebooks
+Cairo University · Computer Engineering · Natural Language Processing, Fall 2026 · Super Awesome Team (Team 13)
 
-| Notebook | What it does | Kaggle inputs |
+## Results
+
+| Evaluation | System | CER | WER |
+| --- | --- | ---: | ---: |
+| Kaggle public leaderboard | Tri-Neural Champion ensemble, entry 59951576 | **2.122%** | — |
+| 480-document audit, out of fold | Learned span ensemble | **2.0718%** | 6.5200% |
+| 480-document audit, single model | V27 CaseDoc Conformer | **2.1765%** | 6.8126% |
+
+The champion improved on Compact P7's **2.203%** public CER by **0.081 percentage points**. CER divides total character edits by total reference characters. WER applies the same calculation to words. The 480-document audit has 634,509 reference characters. The course report records the leaderboard progression, audit results, error analysis, and team contributions. [Final report](report/report.md) · [Aggregate metrics](report/metrics_config.json) · [Competition](https://www.kaggle.com/competitions/arabizi-nlp-f-26-semester)
+
+## Run the local demo
+
+Use Python 3.10 or newer with a compatible PyTorch build. The demo runs on CPU and uses CUDA when available. Place the authorized V27 checkpoint in `models/`, then run these commands from the repository root. [Checkpoint guide](models/README.md)
+
+```bash
+python -m pip install -r demo/requirements.txt
+python demo/app.py --model models/v27_full100_p7.pt
+```
+
+The app serves a local page at `http://127.0.0.1:7860`. It displays the prediction, alternative beams, and inference time. Put `best_egyptian_causal_lm_phase2.pt` in the same model folder to enable optional language-model reranking. The demo illustrates a single model. The reported leaderboard result combines multiple sets of predictions.
+
+## Approach
+
+1. Clean and align Franco and Arabic text while retaining punctuation and document context. The original baselines use document-grouped training, development, and test splits.
+2. Train three Conformer families using the course corpus. Two use independent 6,000-piece BPE tokenizers. The third reads Franco characters and predicts 2,000-piece Arabic subwords. The E1 and E2 families combine sequence cross-entropy with CTC.
+3. Adapt the models to longer passages. Case embeddings and document features preserve capitalization cues and help the decoder follow the register of each paragraph.
+4. Align model predictions and choose local edits using expected character edit distance. For the champion, an Arabic language model, an Arabic-to-Franco reverse Conformer, and an E2 forward scorer verify candidate edits.
+
+The models and tokenizers were built using the course's competition data. Reproduction requires authorized access to those inputs. This repository contains source code, clean notebooks, checkpoint documentation, and aggregate metrics. Course data, test predictions, cached beams, credentials, and model weights stay in private storage. [Competition rules](https://www.kaggle.com/competitions/arabizi-nlp-f-26-semester/rules)
+
+## Repository guide
+
+| Directory | Contents | Start here |
 | --- | --- | --- |
-| [Transformer v1](notebooks/transformer_v1_bpe3k.ipynb) | Trains and evaluates a 4-layer encoder and 4-layer decoder Transformer. The default tokenizer is SentencePiece BPE with 3,000 pieces. The notebook also supports character tokenization and includes attention and error analysis. | Course dataset containing `dataset.csv`. |
-| [Conv-Transformer v2](notebooks/conv_transformer_v2_bpe6k.ipynb) | Trains a 6-layer encoder and 6-layer decoder Transformer with a convolutional encoder front end and SentencePiece BPE-6000. It benchmarks greedy and beam decoding on dev and local test and exports a model checkpoint. | Course dataset containing `dataset.csv`. |
-| [Conformer v3](notebooks/conformer_v3_bpe6k.ipynb) | Trains an 8-layer Conformer encoder and 4-layer Transformer decoder with SentencePiece BPE-6000. It evaluates single-epoch and averaged checkpoints and benchmarks greedy and beam decoding. The saved beam benchmark reached **9.24% dev CER** and **8.62% local-test CER**. | Course dataset containing `dataset.csv`. The notebook can train its own tokenizers or reuse compatible v2 tokenizers if attached. |
-| [Conformer v3 realignment pilot](notebooks/conformer_v3_realignment_kaggle.ipynb) | Uses the trained v3 model to recover high-confidence line matches from up to 24,000 training documents, then fine-tunes for two epochs. It compares both checkpoints on the same 3,000 dev documents and reports CER for documents with matching and differing line counts. | Course dataset containing `dataset.csv` and one copy of `best_conformer_v3_bpe6k.pt`, which includes the tokenizers. |
-
-## Run on Kaggle
-
-1. Import a notebook and attach the course dataset containing `dataset.csv`.
-2. Select a GPU accelerator. Enable Internet if the first cell needs to install Python dependencies, then run the notebook from the top.
-3. For the realignment pilot, attach `best_conformer_v3_bpe6k.pt` from the saved v3 notebook output or a private Kaggle input. The pilot writes `realignment_stats.json` and `realignment_metrics.json` to `/kaggle/working`. It writes `best_conformer_v3_realigned.pt` when the candidate improves overall dev beam CER. A completed pilot benchmark has yet to be recorded here.
-4. For submission inference, attach the official `test.csv` when available. The final inference cells in the v1, v2, and v3 training notebooks can export `submission.csv`.
-
-The Git repository contains the experiment notebooks and this documentation. Checkpoints, tokenizers, course files, and Kaggle outputs are kept in the ignored `local/` directory in the working copy.
+| `demo/` | Local web app and inference engine | [App](demo/app.py) |
+| `notebooks/` | Training baselines, adaptation, and Kaggle decoding | [Notebook guide](notebooks/README.md) |
+| `scripts/` | Candidate generation, rescoring, and final ensemble | [Reproduction guide](scripts/README.md) |
+| `report/` | Final project report, evaluation tables, and error taxonomy | [Report](report/report.md) |
+| `models/` | Model filenames, roles, and checksums | [Checkpoint guide](models/README.md) |
